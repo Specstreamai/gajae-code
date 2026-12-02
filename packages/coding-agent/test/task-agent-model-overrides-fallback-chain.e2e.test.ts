@@ -440,7 +440,7 @@ describe("task.agentModelOverrides fallback chain e2e", () => {
 			getApiKey,
 		};
 		const result = await resolveModelOverrideWithAuthFallback(
-			["google-gemini-cli/gemini-3.8-flash-tiered"],
+			["google/gemini-3.8-flash-tiered"],
 			selector(parent),
 			registry as never,
 		);
@@ -515,7 +515,7 @@ describe("task.agentModelOverrides fallback chain e2e", () => {
 			task: "do not substitute parent",
 			index: 0,
 			id: "critic-missing-exact",
-			modelOverride: "google-gemini-cli/gemini-3.8-flash-tiered",
+			modelOverride: "google/gemini-3.8-flash-tiered",
 			parentActiveModelPattern: selector(parent),
 			settings: Settings.isolated({ "compaction.enabled": false }),
 			modelRegistry,
@@ -523,7 +523,7 @@ describe("task.agentModelOverrides fallback chain e2e", () => {
 		});
 		expect(result.exitCode).toBe(1);
 		expect(result.modelSubstitutionWarning).toBeUndefined();
-		expect(result.setupFailure?.summary).toMatch(/google-gemini-cli\/gemini-3\.8-flash-tiered/);
+		expect(result.setupFailure?.summary).toMatch(/google\/gemini-3\.8-flash-tiered/);
 		expect(result.setupFailure?.summary).toMatch(/fail closed|do not fall back/i);
 		expect(getApiKey).not.toHaveBeenCalled();
 	});
@@ -553,7 +553,7 @@ describe("task.agentModelOverrides fallback chain e2e", () => {
 		if (!parent) throw new Error("Expected bundled parent model");
 		const seedCanonicalVariant = vi.fn();
 		await resolveModelOverrideWithAuthFallback(
-			["google-gemini-cli/gemini-3.8-flash-tiered"],
+			["google/gemini-3.8-flash-tiered"],
 			selector(parent),
 			{
 				getAvailable: () => [parent],
